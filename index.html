@@ -1,82 +1,192 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ne" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>प्रेमिल शब्द संसार </title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/0.5.0-beta4/html2canvas.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Kantipur:wght@400;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Rhodium+Libre&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Kantipur:wght@400;700&display=swap"rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Kantipur:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<link rel="icon" href="image/favicon.ico" type="image/x-icon">
-<link rel="icon" href="image/favicon-32x32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-image" href="icon/apple-touch-icon.png" sizes="180x180">
-<link rel="icon" href="image/favicon-16x16.png" sizes="16x16" type="image/png">
-<link rel="icon" href="image/favicon-48x48.png" sizes="48x48" type="image/png">
-<link rel="stylesheet" href="style.css">
+    <title>प्रेमिल शब्द संसार — Nepali Quotes, Time &amp; BS Date Converter</title>
+    <meta name="description" content="Explore inspiring Nepali quotes, live Kathmandu time, accurate Bikram Sambat (BS) date, AD↔BS converter, and download shareable quote cards.">
+    <meta name="theme-color" content="#090b12">
+
+    <link rel="icon" href="image/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="image/favicon-32x32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="image/favicon-16x16.png" sizes="16x16" type="image/png">
+    <link rel="apple-touch-icon" href="image/apple-touch-icon.png" sizes="180x180">
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="logo" id="logo">
-    <img src="image/logo.png" width="32" class="align-self-center">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="#top" class="brand">
+                <img src="image/logo.png" alt="Sabda Sansar" class="brand-logo" width="32" height="32">
+                <span class="brand-text">प्रेमिल शब्द संसार</span>
+            </a>
 
-    <label class="appname">
-        <span class="appname">-प्रेमिल शब्द संसार </span>
-    </label>
+            <div class="topbar-actions">
+                <button type="button" class="icon-btn" id="open-converter-btn" title="AD ↔ BS Date Converter">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span class="btn-label">Date Converter</span>
+                </button>
+                <button type="button" class="icon-btn" id="open-favorites-btn" title="Saved favorite quotes">
+                    <i class="fa-solid fa-heart"></i>
+                    <span class="btn-label">Favorites</span>
+                    <span class="pill-count" id="fav-count">0</span>
+                </button>
+                <button type="button" class="icon-btn icon-only" id="theme-toggle" title="Toggle Dark/Light Theme" aria-label="Toggle theme">
+                    <i class="fa-solid fa-sun" id="theme-icon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
 
-</div>
-    <div class="background-image">
-        <div class="quote-container">
-            <div class="clock-container">
-                <div id="clock" class="clock"></div>
-                <div id="nepali-date" class="nepali-date"></div>
-                <p id="greeting" class="greeting"></p>
+    <main class="container" id="top">
+        <!-- Live Kathmandu Time & BS Date Strip -->
+        <section class="status-card" aria-label="Current Nepal time and date">
+            <div class="greeting-block">
+                <p class="eyebrow"><span class="pulse-dot"></span> नेपाल समय (Kathmandu)</p>
+                <h1 class="greeting" id="greeting">शुभ प्रभात</h1>
             </div>
-            
-            
-          <div class="quote-content">
-            
-            <div class="quote-container">
-                <p class="quote-text"></p>
-                <p class="quote-author"></p>
+            <div class="clock-block">
+                <div class="clock" id="clock">--:--:--</div>
+                <div class="dates">
+                    <span class="bs-date" id="nepali-date">लोड हुँदैछ...</span>
+                    <span class="ad-date" id="english-date"></span>
+                </div>
             </div>
-            
-        </div>
-        <div class="quote-buttons">
-            <button class="prev-quote">Previous</button>
-            <button class="next-quote">Next</button>
-            <button class="stop-quote">Stop</button>
-            <button class="copy-quote">Copy</button>
-            <button class="download-quote">Download PNG</button>
-            <button class="fullscreen-quote">Fullscreen</button>
-        </div>
-        <a href="https://www.facebook.com/prchapagain/" class="fa fa-facebook"></a>
-        <a href="https://www.youtube.com/@PENmusicbypk" class="fa fa-youtube"></a>
-        <a href="https://www.instagram.com/prchapagain_/" class="fa fa-instagram"></a>
-        <a href="https://github.com/prchapagain" class="fa fa-github"></a>
-        <div class="footer">
-            Made with ♥ by PR chapagain <a class="button" href="https://github.com/prchapagain"><img src="https://res.cloudinary.com/djcw5veb6/image/upload/v1719727590/about-xxl_ybbg2a.png" alt="footer img"></a>
+        </section>
+
+        <!-- Main Quote Card -->
+        <section class="quote-stage" id="quote-stage" aria-label="Daily Nepali Quote">
+            <div class="quote-card" id="quote-card">
+                <div class="quote-mark" aria-hidden="true">“</div>
+                <p class="quote-text" id="quote-text">शब्दहरू लोड हुँदैछन्...</p>
+                <p class="quote-author" id="quote-author"></p>
+                <div class="quote-index" id="quote-index"></div>
+            </div>
+
+            <div class="controls">
+                <button type="button" class="icon-btn" id="prev-quote" title="Previous (←)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                    <span class="btn-label">Prev</span>
+                </button>
+                <button type="button" class="icon-btn" id="toggle-auto" title="Play / Pause auto-next (Space)">
+                    <i class="fa-solid fa-pause" id="auto-icon"></i>
+                    <span class="btn-label" id="auto-label">Pause</span>
+                </button>
+                <button type="button" class="icon-btn" id="random-quote" title="Random quote">
+                    <i class="fa-solid fa-shuffle"></i>
+                    <span class="btn-label">Random</span>
+                </button>
+                <button type="button" class="icon-btn" id="next-quote" title="Next (→)">
+                    <span class="btn-label">Next</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="icon-btn" id="fav-quote" title="Save to Favorites">
+                    <i class="fa-regular fa-heart" id="fav-icon"></i>
+                    <span>Favorite</span>
+                </button>
+                <button type="button" class="icon-btn" id="copy-quote" title="Copy quote (C)">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copy</span>
+                </button>
+                <button type="button" class="icon-btn" id="whatsapp-share" title="Share on WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Share</span>
+                </button>
+                <button type="button" class="btn-primary" id="download-quote" title="Download HD PNG card">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Download PNG</span>
+                </button>
+                <button type="button" class="icon-btn icon-only" id="fullscreen-btn" title="Fullscreen (F)" aria-label="Toggle fullscreen">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Social Links -->
+        <section class="social-row" aria-label="Social links">
+            <a href="https://www.facebook.com/prchapagain/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.youtube.com/@PENmusicbypk" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.instagram.com/prchapagain_/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://github.com/prchapagain/sabda-sansar" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        </section>
+    </main>
+
+    <!-- AD ↔ BS Date Converter Modal -->
+    <div class="modal-backdrop" id="converter-modal" hidden role="dialog" aria-modal="true" aria-labelledby="converter-title">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="converter-title">AD ↔ BS Date Converter</h2>
+                <button type="button" class="icon-btn icon-only" data-close-modal="converter-modal" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-tabs">
+                <button type="button" class="modal-tab active" data-conv-tab="ad2bs">AD → BS</button>
+                <button type="button" class="modal-tab" data-conv-tab="bs2ad">BS → AD</button>
+            </div>
+            <div class="modal-body">
+                <form id="ad2bs-form" class="tab-panel active">
+                    <label class="field">
+                        <span>English Date (AD)</span>
+                        <input type="date" id="ad-input" required>
+                    </label>
+                    <button type="submit" class="btn-primary">Convert to BS</button>
+                    <div class="convert-result" id="ad2bs-result" hidden></div>
+                </form>
+
+                <form id="bs2ad-form" class="tab-panel">
+                    <div class="field-row">
+                        <label class="field">
+                            <span>BS Year</span>
+                            <input type="number" id="bs-year" min="2000" max="2090" placeholder="2083" required>
+                        </label>
+                        <label class="field">
+                            <span>Month</span>
+                            <select id="bs-month"></select>
+                        </label>
+                        <label class="field">
+                            <span>Day</span>
+                            <input type="number" id="bs-day" min="1" max="32" value="1" required>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-primary">Convert to AD</button>
+                    <div class="convert-result" id="bs2ad-result" hidden></div>
+                </form>
+            </div>
         </div>
     </div>
-    
-    
-    
-    <script src="script.js"></script>
-    <script src="jquery.min"></script>
-    <script src="nepali.js"></script>
-    <script type="text/javascript" src="moment.min.js"></script>
-<script src="moment-with-locales.min.js"></script>
-<script src="moment-timezone-with-data.js"></script>
-<link rel="manifest" href="/manifest.json">
-<script>
-    if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/service-worker.js')
-            .then(() => console.log('Service Worker Registered'))
-            .catch((error) => console.error('Service Worker Registration Failed:', error));
-    }
-</script>
 
+    <!-- Favorites Modal -->
+    <div class="modal-backdrop" id="favorites-modal" hidden role="dialog" aria-modal="true" aria-labelledby="favorites-title">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="favorites-title">Saved Favorite Quotes</h2>
+                <button type="button" class="icon-btn icon-only" data-close-modal="favorites-modal" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="fav-list" id="fav-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+        <p>Made with <span class="heart">&hearts;</span> by <strong>PR Chapagain</strong> · <a href="https://prchapagain.com.np" target="_blank" rel="noopener">prchapagain.com.np</a></p>
+    </footer>
+
+    <script src="nepali.js" defer></script>
+    <script src="script.js" defer></script>
 </body>
 </html>

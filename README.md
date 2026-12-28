@@ -1,56 +1,31 @@
-# PR Sabda Sansar
+# प्रेमिल शब्द संसार (Sabda Sansar)
 
-PR Sabda Sansar is a dynamic web app that focuses on providing accurate Nepali date and time conversions along with daily quotes. This project aims to promote the Nepali language and culture through an engaging and user-friendly digital platform.
+A modern, lightweight web app featuring **daily Nepali quotes**, **live Kathmandu time**, **accurate Bikram Sambat (BS) date**, an **AD ↔ BS date converter**, and **1-click HD PNG quote card downloads**.
+
+**Live Demo:** [prchapagain.com.np/sabda-sansar](https://prchapagain.com.np/sabda-sansar/)
 
 ## Features
 
-- **Nepali Date and Time**: Convert and display dates in the Bikram Sambat (B.S.) calendar.
-- **Daily Quotes**: Get inspired by daily quotes in Nepali.
-- **User-Friendly Interface**: Simple and intuitive design for ease of use.
-- **Cultural Promotion**: Aims to preserve and promote Nepali language and literature.
+- **Modern Dark & Light UI** with `Noto Sans Devanagari` typography
+- **Live Kathmandu Clock** (`Asia/Kathmandu`) & Nepali greeting (`प्रभात / मध्यान्ह / सन्ध्या / रात्री`)
+- **AD ↔ BS Date Converter** (2000–2090 BS) powered by local lookup data — no backend required
+- **Favorites & Local Storage** — Save and revisit favorite Nepali quotes anytime
+- **HD PNG Quote Card Export** — Pure HTML5 Canvas `1080×1080` generator (zero external dependencies)
+- **WhatsApp Share & Copy** with instant toast feedback
+- **Keyboard Shortcuts** — `←` / `→` (Prev/Next), `Space` (Auto-play/Pause), `C` (Copy), `F` (Fullscreen)
 
-## Technologies Used
+## Tech Stack
 
-- **Frontend**: HTML, CSS, JavaScript
-- **Backend**: Java
-- **Libraries**: 
-  - [nepali-date-time](https://github.com/khumnath/nepali-date-time) for date conversions
-- **Database**: (Specify your database, if any)
+HTML5, CSS3, Vanilla JavaScript, Canvas API, PWA Manifest & Service Worker (100% client-side).
 
-## Installation
+## Running Locally
 
-1. Clone the repository:
-    ```sh
-    git clone https://github.com/prchapagain/sabda-sansar.git
-    ```
+```bash
+git clone https://github.com/prchapagain/sabda-sansar.git
+cd sabda-sansar
+python3 -m http.server 8000
+```
 
-2. Navigate to the project directory:
-    ```sh
-    cd pr-sabda-sansar
-    ```
+## License
 
-3. Install dependencies:
-    ```sh
-    npm install
-    ```
-
-4. Start the application:
-    ```sh
-    npm start
-    ```
-
-## Usage
-
-- Open your browser and navigate to `http://localhost:3000` to use the app.
-- Explore the Nepali date and time converter.
-- Enjoy the daily quotes.
-
-## Contributing
-
-Contributions are welcome! Please fork the repository and create a pull request with your changes.
-
-
-## Contact
-
-For any inquiries or feedback, please reach out to PR Chapagain at [Gmail](mailto:pharshucg@gmail.com).
-
+See [LICENSE.md](LICENSE.md).
